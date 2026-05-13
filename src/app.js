@@ -6,7 +6,13 @@ const app = express();
 
 // Middlewares
 app.use(cors({
-  origin: "https://sdrs.xtown.in",
+  origin: [
+    "http://localhost:5173", 
+    "http://127.0.0.1:5173",
+    "http://192.168.1.48:5173", 
+    "https://sdrs.xtown.in", 
+    "https://sdrs1xtownin.vercel.app"
+  ],
   credentials: true
 }));
 app.use(express.json());

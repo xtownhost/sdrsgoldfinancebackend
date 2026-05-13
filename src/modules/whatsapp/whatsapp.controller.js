@@ -5,7 +5,10 @@ const WhatsappChat = require('../../models/whatsappChat.model');
 const generateReplies = async (message) => {
   const text = message.toLowerCase().trim();
 
-  if (text.includes('hi') || text.includes('hello')) {
+  // Robust greeting check: matches "hi", "hello", "hey", "hola" as whole words
+  const isGreeting = /\b(hi|hello|hey|hola|vanakkam|namaste)\b/i.test(text);
+
+  if (isGreeting) {
     const welcomeMessage = "👋 Welcome to SDRS Gold Finance!\nGet today’s live gold rates instantly below.";
     
     try {
@@ -45,13 +48,18 @@ const generateReplies = async (message) => {
 };
 
 exports.webhook = async (req, res) => {
+  console.log('Incoming WhatsApp Webhook:', JSON.stringify(req.body, null, 2));
+
   // Always return 200 to Twilio immediately
   res.status(200).send('OK');
 
   const incomingMsg = req.body.Body || '';
   const fromNumber = req.body.From || '';
 
-  if (!incomingMsg || !fromNumber) return;
+  if (!incomingMsg || !fromNumber) {
+    console.log('Missing incomingMsg or fromNumber');
+    return;
+  }
 
   try {
     // Generate Logic Replies (Array of strings)

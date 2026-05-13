@@ -2,11 +2,9 @@ const goldRateService = require('../../services/goldRate.service');
 
 const getLiveRates = async (req, res) => {
   try {
-    const rates = await goldRateService.getLiveRates();
-    res.status(200).json({
-      status: 'success',
-      data: rates
-    });
+    const ratesResponse = await goldRateService.getLiveRates();
+    // The service already returns the { status, data } structure
+    res.status(200).json(ratesResponse);
   } catch (error) {
     res.status(503).json({
       status: 'error',

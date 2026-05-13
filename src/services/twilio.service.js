@@ -7,6 +7,10 @@ class TwilioService {
       process.env.TWILIO_AUTH_TOKEN
     );
     this.whatsappNumber = process.env.TWILIO_WHATSAPP_NUMBER;
+
+    if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN || !process.env.TWILIO_WHATSAPP_NUMBER) {
+      console.warn('⚠️ Twilio WhatsApp environment variables are missing! Bot will not be able to send messages.');
+    }
   }
 
   /**
